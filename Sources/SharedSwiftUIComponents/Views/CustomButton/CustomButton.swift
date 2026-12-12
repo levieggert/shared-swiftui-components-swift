@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct CustomButton<HighlightContent: View, NonHighlightContent: View>: View {
+public struct CustomButton<HighlightContent: View, NonHighlightContent: View>: View {
     
     private let attributes: CustomButtonAttributes
     private let accessibilityId: String?
@@ -16,7 +16,7 @@ struct CustomButton<HighlightContent: View, NonHighlightContent: View>: View {
     private let nonHighlightContent: () -> NonHighlightContent
     private let tappedClosure: (() -> Void)?
     
-    init(
+    public init(
         attributes: CustomButtonAttributes,
         accessibilityId: String?,
         @ViewBuilder highlightContent: @escaping () -> HighlightContent,
@@ -31,7 +31,7 @@ struct CustomButton<HighlightContent: View, NonHighlightContent: View>: View {
         self.tappedClosure = tappedClosure
     }
     
-    var body: some View {
+    public var body: some View {
      
         ZStack(alignment: .center) {
             

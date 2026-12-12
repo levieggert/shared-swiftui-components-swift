@@ -9,18 +9,18 @@
 import Foundation
 import SwiftUI
 
-struct CustomButtonAttributes {
+public struct CustomButtonAttributes {
     
-    let width: CGFloat?
-    let height: CGFloat?
-    let backgroundHorizontalPadding: CGFloat?
-    let backgroundVerticalPadding: CGFloat?
-    let color: Color
-    let cornerRadius: CGFloat
-    let borderColor: Color
-    let borderWidth: CGFloat
+    public let width: CGFloat?
+    public let height: CGFloat?
+    public let backgroundHorizontalPadding: CGFloat?
+    public let backgroundVerticalPadding: CGFloat?
+    public let color: Color
+    public let cornerRadius: CGFloat
+    public let borderColor: Color
+    public let borderWidth: CGFloat
     
-    init(
+    public init(
         width: CGFloat? = nil,
         height: CGFloat? = nil,
         backgroundHorizontalPadding: CGFloat? = nil,
