@@ -68,7 +68,6 @@ struct CustomButtonView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .navigationBarTitleDisplayMode(.inline)
         .navBar(
             color: Color.red,
             title: "Custom Button",

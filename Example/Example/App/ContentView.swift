@@ -57,7 +57,6 @@ struct ContentView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .navigationBarTitleDisplayMode(.inline)
         .navBar(
             color: Color.red,
             title: "Components",
