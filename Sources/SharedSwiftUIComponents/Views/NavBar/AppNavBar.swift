@@ -21,7 +21,7 @@ extension View {
         
         navigationTitle(title ?? "")
             .navigationBarTitleDisplayMode(titleDisplayMode)
-            .navigationBarBackButtonHidden(true)
+            .navigationBarBackButtonHidden(backItem != nil)
             .toolbarBackground(color, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
