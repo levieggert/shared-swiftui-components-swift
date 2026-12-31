@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  HomeView.swift
 //  Example
 //
 //  Created by Levi Eggert on 12/30/26.
@@ -9,13 +9,13 @@ import SwiftUI
 import ComposableArchitecture
 import SharedSwiftUIComponents
 
-struct ContentView: View {
+struct HomeView: View {
     
     private let horizontalPadding: CGFloat = 30
     
-    let store: StoreOf<ContentReducer>
+    let store: StoreOf<HomeReducer>
     
-    init(store: StoreOf<ContentReducer>) {
+    init(store: StoreOf<HomeReducer>) {
         self.store = store
     }
     
@@ -73,9 +73,9 @@ struct ContentView: View {
 
 #Preview {
     NavigationStack {
-        ContentView(
-            store: Store(initialState: ContentReducer.State()) {
-                ContentReducer()
+        HomeView(
+            store: Store(initialState: HomeReducer.State()) {
+                HomeReducer()
             }
         )
     }

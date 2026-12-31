@@ -1,5 +1,5 @@
 //
-//  ContentReducer.swift
+//  HomeReducer.swift
 //  Example
 //
 //  Created by Levi Eggert on 12/30/26.
@@ -9,7 +9,7 @@ import Foundation
 import ComposableArchitecture
 
 @Reducer
-struct ContentReducer {
+struct HomeReducer {
     
     @ObservableState
     struct State: Hashable {

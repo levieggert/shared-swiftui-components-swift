@@ -16,7 +16,7 @@ struct RootCoordinatorView: View {
       TCARouter(store.scope(state: \.routes, action: \.router)) { screen in
           switch screen.case {
           case let .home(store):
-              ContentView(store: store)
+              HomeView(store: store)
           case let .customButton(store):
               CustomButtonView(store: store)
           }

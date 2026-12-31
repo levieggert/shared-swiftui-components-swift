@@ -10,7 +10,7 @@ import Foundation
 
 @Reducer
 enum RootScreen: Sendable {
-    case home(ContentReducer)
+    case home(HomeReducer)
     case customButton(CustomButtonReducer)
 }
 
