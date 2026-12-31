@@ -20,6 +20,10 @@ public struct CustomButtonAttributes {
     public let borderColor: Color
     public let borderWidth: CGFloat
     
+    /// Creates the attributes for a `CustomButton`.
+    ///
+    /// A `width` or `height` that isn't finite and greater than 0 is ignored and stored as `nil`, so the button sizes to its content.
+    /// This can happen when a size is calculated from a `GeometryReader` that reports 0 on its first layout pass.
     public init(
         width: CGFloat? = nil,
         height: CGFloat? = nil,
@@ -31,13 +35,22 @@ public struct CustomButtonAttributes {
         borderWidth: CGFloat = 0
     ) {
         
-        self.width = width
-        self.height = height
+        self.width = Self.validDimension(width)
+        self.height = Self.validDimension(height)
         self.backgroundHorizontalPadding = backgroundHorizontalPadding
         self.backgroundVerticalPadding = backgroundVerticalPadding
         self.color = color
         self.cornerRadius = cornerRadius
         self.borderColor = borderColor
         self.borderWidth = borderWidth
+    }
+    
+    private static func validDimension(_ value: CGFloat?) -> CGFloat? {
+        
+        guard let value = value, value.isFinite, value > 0 else {
+            return nil
+        }
+        
+        return value
     }
 }
