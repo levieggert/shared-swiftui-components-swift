@@ -11,14 +11,16 @@ import SwiftUI
 @available(iOS 16.0, *)
 public struct MenuToolbarItem: ToolbarContent {
     
-    private let image: Image
+    private static let menuSystemImageName: String = "line.3.horizontal"
+    
     private let tapped: (() -> Void)
+    private let image: Image
     private let color: Color
     
-    public init(image: Image, tapped: @escaping () -> Void, color: Color = Color.black) {
+    public init(tapped: @escaping () -> Void, image: Image? = nil, color: Color = Color.black) {
         
-        self.image = image
         self.tapped = tapped
+        self.image = image ?? Image(systemName: Self.menuSystemImageName)
         self.color = color
     }
     

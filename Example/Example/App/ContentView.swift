@@ -62,7 +62,6 @@ struct ContentView: View {
             title: "Components",
             toolbarContent: {
                 MenuToolbarItem(
-                    image: Image(systemName: "line.3.horizontal"),
                     tapped: {
                         store.send(.menuTapped)
                     }
