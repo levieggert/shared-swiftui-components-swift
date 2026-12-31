@@ -36,7 +36,8 @@ import SharedSwiftUIComponents
                         store: store
                     )
                     .dragToReveal(
-                        controller: dragToRevealController
+                        controller: dragToRevealController,
+                        isEnabled: store.isMenuDragEnabled
                     )
                 }
             }

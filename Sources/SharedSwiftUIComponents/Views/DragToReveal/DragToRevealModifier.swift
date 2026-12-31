@@ -20,6 +20,7 @@ public struct DragToRevealModifier: ViewModifier {
     private let controller: DragToRevealController
     private let flickVelocityX: CGFloat
     private let dragEndAnimation: Animation
+    private let isEnabled: Bool
     private let minimumDragDistance: CGFloat = 10
     
     @State private var dragOffset: CGSize = .zero
@@ -28,12 +29,14 @@ public struct DragToRevealModifier: ViewModifier {
     public init(
         controller: DragToRevealController,
         flickVelocityX: CGFloat,
-        dragEndAnimation: Animation
+        dragEndAnimation: Animation,
+        isEnabled: Bool = true
     ) {
         
         self.controller = controller
         self.flickVelocityX = flickVelocityX
         self.dragEndAnimation = dragEndAnimation
+        self.isEnabled = isEnabled
     }
     
     private var minimumOffsetX: CGFloat {
@@ -50,6 +53,10 @@ public struct DragToRevealModifier: ViewModifier {
     
     private var offsetX: CGFloat {
         clampOffsetX(offsetX: restingOffsetX + dragOffset.width)
+    }
+    
+    private var isDragEnabled: Bool {
+        isEnabled || controller.isRevealed
     }
     
     private var isDraggingHorizontally: Bool {
@@ -91,8 +98,18 @@ public struct DragToRevealModifier: ViewModifier {
                             translationWidth: value.translation.width,
                             velocityX: value.velocity.width
                         )
-                    }
+                    },
+                including: isDragEnabled ? .all : .subviews
             )
+            .onChange(of: isDragEnabled) { _, isDragEnabled in
+                
+                guard !isDragEnabled else {
+                    return
+                }
+                
+                dragAxis = nil
+                dragOffset = .zero
+            }
     }
     
     private func lockDragAxisIfNeeded(translation: CGSize) {

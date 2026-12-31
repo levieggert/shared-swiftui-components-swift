@@ -27,6 +27,10 @@ struct RootCoordinator {
         
         var routes: [Route<RootScreen.State>]
         var menu = MenuReducer.State()
+        
+        var isMenuDragEnabled: Bool {
+            routes.count == 1
+        }
     }
     
     enum Action {
