@@ -22,7 +22,7 @@ public struct MenuToolbarItem: ToolbarContent {
         tapped: @escaping () -> Void,
         image: Image? = nil,
         color: Color = Color.black,
-        sharedBackgroundVisibility: Visibility = .hidden
+        sharedBackgroundVisibility: Visibility = AppToolbarItem.defaultBackgroundVisibility
     ) {
         
         self.tapped = tapped
