@@ -19,8 +19,7 @@ struct MenuReducer {
     enum Action {
         case homeTapped
         case customButtonTapped
-        case customBackButtonTapped
-        case systemBackButtonTapped
+        case backButtonTapped
     }
     
     var body: some Reducer<State, Action> {
@@ -30,9 +29,7 @@ struct MenuReducer {
                 return .none
             case .customButtonTapped:
                 return .none
-            case .customBackButtonTapped:
-                return .none
-            case .systemBackButtonTapped:
+            case .backButtonTapped:
                 return .none
             }
         }

@@ -12,6 +12,9 @@ import Foundation
 enum RootScreen: Sendable {
     case home(HomeReducer)
     case customButton(CustomButtonReducer)
+    case backButton(BackButtonReducer)
+    case customBackButton(CustomBackButtonReducer)
+    case systemBackButton(SystemBackButtonReducer)
 }
 
 extension RootScreen.State: Hashable { }

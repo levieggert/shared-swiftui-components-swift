@@ -17,13 +17,13 @@ struct CustomButtonReducer {
     }
     
     enum Action {
-        case backTapped
+        case menuTapped
     }
     
     var body: some Reducer<State, Action> {
         Reduce { state, action in
             switch action {
-            case .backTapped:
+            case .menuTapped:
                 return .none
             }
         }

@@ -71,11 +71,13 @@ struct CustomButtonView: View {
         .navBar(
             color: Color.red,
             title: "Custom Button",
-            backItem: BackToolbarItem(
-                tapped: {
-                    store.send(.backTapped)
-                }
-            )
+            toolbarContent: {
+                MenuToolbarItem(
+                    tapped: {
+                        store.send(.menuTapped)
+                    }
+                )
+            }
         )
     }
     

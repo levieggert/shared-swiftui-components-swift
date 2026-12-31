@@ -6,9 +6,22 @@ import SharedSwiftUIComponents
     
     private static let menuRevealedInsetX: CGFloat = 80
     
-    private let dragToRevealController = DragToRevealController(
-        maximumOffsetX: UIScreen.main.bounds.width - Self.menuRevealedInsetX
-    )
+    private let dragToRevealController: DragToRevealController
+    private let store: StoreOf<RootCoordinator>
+    
+    init() {
+        
+        let dragToRevealController = DragToRevealController(
+            maximumOffsetX: UIScreen.main.bounds.width - Self.menuRevealedInsetX
+        )
+        
+        self.dragToRevealController = dragToRevealController
+        self.store = Store(initialState: .initialState) {
+            RootCoordinator(
+                dragToRevealController: dragToRevealController
+            )
+        }
+    }
     
     var body: some Scene {
         WindowGroup {
@@ -16,17 +29,11 @@ import SharedSwiftUIComponents
                 ZStack(alignment: .topLeading) {
                     
                     MenuView(
-                        store: Store(initialState: MenuReducer.State()) {
-                            MenuReducer()
-                        }
+                        store: store.scope(state: \.menu, action: \.menu)
                     )
                     
                     RootCoordinatorView(
-                        store: Store(initialState: .initialState) {
-                            RootCoordinator(
-                                dragToRevealController: dragToRevealController
-                            )
-                        }
+                        store: store
                     )
                     .dragToReveal(
                         controller: dragToRevealController

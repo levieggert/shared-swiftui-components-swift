@@ -45,11 +45,13 @@ struct BackButtonView: View {
         .navBar(
             color: Color.red,
             title: "Back Button",
-            backItem: BackToolbarItem(
-                tapped: {
-                    store.send(.backTapped)
-                }
-            )
+            toolbarContent: {
+                MenuToolbarItem(
+                    tapped: {
+                        store.send(.menuTapped)
+                    }
+                )
+            }
         )
     }
     

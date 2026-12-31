@@ -17,7 +17,7 @@ struct BackButtonReducer {
     }
     
     enum Action {
-        case backTapped
+        case menuTapped
         case customBackButtonTapped
         case systemBackButtonTapped
     }
@@ -25,7 +25,7 @@ struct BackButtonReducer {
     var body: some Reducer<State, Action> {
         Reduce { state, action in
             switch action {
-            case .backTapped:
+            case .menuTapped:
                 return .none
             case .customBackButtonTapped:
                 return .none

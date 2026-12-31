@@ -18,15 +18,12 @@ struct HomeReducer {
     
     enum Action {
         case menuTapped
-        case customButtonTapped
     }
     
     var body: some Reducer<State, Action> {
         Reduce { state, action in
             switch action {
             case .menuTapped:
-                return .none
-            case .customButtonTapped:
                 return .none
             }
         }

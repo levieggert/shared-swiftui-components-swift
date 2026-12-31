@@ -25,16 +25,16 @@ struct MenuView: View {
                         .foregroundStyle(Color.primary)
                         .padding([.bottom], 10)
                     
+                    menuOption(title: "Home") {
+                        store.send(.homeTapped)
+                    }
+                    
                     menuOption(title: "Custom Button") {
-                        // TODO: Handle custom button tapped.
+                        store.send(.customButtonTapped)
                     }
                     
-                    menuOption(title: "Custom Back Button") {
-                        // TODO: Handle custom back button tapped.
-                    }
-                    
-                    menuOption(title: "System Back Button") {
-                        // TODO: Handle system back button tapped.
+                    menuOption(title: "Back Button") {
+                        store.send(.backButtonTapped)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

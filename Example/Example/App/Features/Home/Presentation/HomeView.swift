@@ -20,43 +20,18 @@ struct HomeView: View {
     }
     
     var body: some View {
-        GeometryReader { geometry in
+        ScrollView(.vertical, showsIndicators: false) {
             
-            let buttonWidth: CGFloat = geometry.size.width - (horizontalPadding * 2)
-            
-            ScrollView(.vertical, showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 0) {
                 
-                VStack(alignment: .leading, spacing: 15) {
-                    
-                    Text("Shared SwiftUI Components")
-                        .foregroundStyle(Color.primary)
-                    
-                    CustomButton(
-                        attributes: CustomButtonAttributes(
-                            width: buttonWidth,
-                            height: 45,
-                            color: Color.red,
-                            cornerRadius: 12
-                        ),
-                        accessibilityId: nil,
-                        highlightContent: {
-                            Text("Custom Button")
-                                .foregroundStyle(Color.white)
-                        },
-                        nonHighlightContent: {
-                            
-                        },
-                        tappedClosure: {
-                            store.send(.customButtonTapped)
-                        }
-                    )
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding([.horizontal], horizontalPadding)
-                .padding([.top], 15)
+                Text("Shared SwiftUI Components")
+                    .foregroundStyle(Color.primary)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding([.horizontal], horizontalPadding)
+            .padding([.top], 15)
         }
+        .scrollBounceBehavior(.basedOnSize)
         .navBar(
             color: Color.red,
             title: "Components",

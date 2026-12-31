@@ -19,6 +19,12 @@ struct RootCoordinatorView: View {
               HomeView(store: store)
           case let .customButton(store):
               CustomButtonView(store: store)
+          case let .backButton(store):
+              BackButtonView(store: store)
+          case let .customBackButton(store):
+              CustomBackButtonView(store: store)
+          case let .systemBackButton(store):
+              SystemBackButtonView(store: store)
           }
       }
   }
