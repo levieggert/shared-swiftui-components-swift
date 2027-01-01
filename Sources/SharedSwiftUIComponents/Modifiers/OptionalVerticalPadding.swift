@@ -10,7 +10,7 @@ import SwiftUI
 
 extension View {
     @ViewBuilder
-    public func optionalVerticalPoadding(_ value: CGFloat?) -> some View {
+    public func optionalVerticalPadding(_ value: CGFloat?) -> some View {
         if let value = value {
             padding([.vertical], value)
         } else {

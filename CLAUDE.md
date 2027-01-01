@@ -30,7 +30,6 @@ xcodebuild build -project Example/Example.xcodeproj -scheme Example -destination
 - The package supports iOS 15, so newer APIs need `@available` or an `if #available` fallback. NavBar components require iOS 16 and DragToReveal requires iOS 17.
 - The package has no third-party dependencies. The Composable Architecture (TCA) is used only by the Example app.
 - This is a library: new parameters on public APIs should have defaults that preserve existing behavior.
-- `optionalHorizontalPoadding` and `optionalVerticalPoadding` are misspelled in the public API. Renaming them is a breaking change.
 
 ### NavBar
 
