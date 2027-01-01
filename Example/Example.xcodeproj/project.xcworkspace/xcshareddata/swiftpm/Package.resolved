@@ -1,4 +1,5 @@
 {
+  "originHash" : "b69127a79e3bfa2913c8d32cccdddf9924b16e4e0b1704f6e33e8e85c9412251",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -50,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-composable-architecture.git",
       "state" : {
-        "revision" : "377da4061db10d26337a71bb279c506bb951f50f",
-        "version" : "1.26.2"
+        "revision" : "c4dad0517b008811670a2a6a984b6334d044d070",
+        "version" : "1.27.1"
       }
     },
     {

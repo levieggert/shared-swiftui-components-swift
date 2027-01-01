@@ -18,7 +18,7 @@
       "kind": "remote",
       "repository": "https://github.com/pointfreeco/swift-composable-architecture.git",
       "version": {
-        "up-to-next-minor-version": "1.26.2",
+        "up-to-next-minor-version": "1.27.1",
       },
     }, {
       "kind": "remote",
