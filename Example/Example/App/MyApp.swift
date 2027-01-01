@@ -37,7 +37,8 @@ import SharedSwiftUIComponents
                     )
                     .dragToReveal(
                         controller: dragToRevealController,
-                        isEnabled: store.isMenuDragEnabled
+                        isEnabled: store.isMenuDragEnabled,
+                        overlayColor: .black.opacity(0.3)
                     )
                 }
             }

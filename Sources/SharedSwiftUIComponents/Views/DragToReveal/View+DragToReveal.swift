@@ -14,6 +14,7 @@ extension View {
     @MainActor public func dragToReveal(
         controller: DragToRevealController,
         isEnabled: Bool = true,
+        overlayColor: Color? = nil,
         flickVelocityX: CGFloat = 240,
         dragEndAnimation: Animation = .easeOut(duration: 0.3)
     ) -> some View {
@@ -23,7 +24,8 @@ extension View {
                 controller: controller,
                 flickVelocityX: flickVelocityX,
                 dragEndAnimation: dragEndAnimation,
-                isEnabled: isEnabled
+                isEnabled: isEnabled,
+                overlayColor: overlayColor
             )
         )
     }

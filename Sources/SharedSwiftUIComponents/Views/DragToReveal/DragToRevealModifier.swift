@@ -21,6 +21,7 @@ public struct DragToRevealModifier: ViewModifier {
     private let flickVelocityX: CGFloat
     private let dragEndAnimation: Animation
     private let isEnabled: Bool
+    private let overlayColor: Color?
     private let minimumDragDistance: CGFloat = 10
     
     @State private var dragOffset: CGSize = .zero
@@ -30,13 +31,15 @@ public struct DragToRevealModifier: ViewModifier {
         controller: DragToRevealController,
         flickVelocityX: CGFloat,
         dragEndAnimation: Animation,
-        isEnabled: Bool = true
+        isEnabled: Bool = true,
+        overlayColor: Color? = nil
     ) {
         
         self.controller = controller
         self.flickVelocityX = flickVelocityX
         self.dragEndAnimation = dragEndAnimation
         self.isEnabled = isEnabled
+        self.overlayColor = overlayColor
     }
     
     private var minimumOffsetX: CGFloat {
@@ -55,6 +58,18 @@ public struct DragToRevealModifier: ViewModifier {
         clampOffsetX(offsetX: restingOffsetX + dragOffset.width)
     }
     
+    /// 0 when hidden, 1 when fully revealed.
+    private var revealProgress: CGFloat {
+        
+        let distance: CGFloat = maximumOffsetX - minimumOffsetX
+        
+        guard distance > 0 else {
+            return 0
+        }
+        
+        return (offsetX - minimumOffsetX) / distance
+    }
+    
     private var isDragEnabled: Bool {
         isEnabled || controller.isRevealed
     }
@@ -67,6 +82,17 @@ public struct DragToRevealModifier: ViewModifier {
         
         content
             .scrollDisabled(isDraggingHorizontally)
+            .overlay {
+                if let overlayColor {
+                    overlayColor
+                        .opacity(revealProgress)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(controller.isRevealed)
+                        .onTapGesture {
+                            controller.hide()
+                        }
+                }
+            }
             .offset(
                 x: offsetX,
                 y: 0
