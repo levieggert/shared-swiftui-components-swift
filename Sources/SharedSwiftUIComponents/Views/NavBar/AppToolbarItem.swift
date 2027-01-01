@@ -11,6 +11,8 @@ import SwiftUI
 @available(iOS 16.0, *)
 public struct AppToolbarItem: ToolbarContent {
     
+    public static let defaultBackgroundVisibility: Visibility = .hidden
+    
     private static let minSize: CGFloat = 40
     
     public enum ViewType: Sendable {
@@ -24,13 +26,15 @@ public struct AppToolbarItem: ToolbarContent {
     private let color: Color?
     private let accessibilityId: String?
     private let tapped: (() -> Void)
+    private let sharedBackgroundVisibility: Visibility
     
     public init(
         placement: ToolbarItemPlacement,
         viewType: ViewType,
         color: Color?,
         accessibilityId: String?,
-        tapped: @escaping (() -> Void)
+        tapped: @escaping (() -> Void),
+        sharedBackgroundVisibility: Visibility = Self.defaultBackgroundVisibility
     ) {
         
         self.placement = placement
@@ -38,6 +42,7 @@ public struct AppToolbarItem: ToolbarContent {
         self.color = color
         self.accessibilityId = accessibilityId
         self.tapped = tapped
+        self.sharedBackgroundVisibility = sharedBackgroundVisibility
     }
     
     public var body: some ToolbarContent {
@@ -65,7 +70,7 @@ public struct AppToolbarItem: ToolbarContent {
             .accessibilityIdentifier(accessibilityId ?? "")
             .buttonStyle(.borderless)
         }
-        .ifAvailableSharedBackgroundVisibility(.hidden)
+        .ifAvailableSharedBackgroundVisibility(sharedBackgroundVisibility)
     }
     
     @ViewBuilder private func renderImage(image: Image) -> some View {

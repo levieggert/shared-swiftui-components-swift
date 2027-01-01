@@ -16,12 +16,19 @@ public struct BackToolbarItem: ToolbarContent {
     private let tapped: (() -> Void)
     private let image: Image
     private let color: Color
+    private let sharedBackgroundVisibility: Visibility
     
-    public init(tapped: @escaping () -> Void, image: Image? = nil, color: Color = Color.black) {
+    public init(
+        tapped: @escaping () -> Void,
+        image: Image? = nil,
+        color: Color = Color.black,
+        sharedBackgroundVisibility: Visibility = AppToolbarItem.defaultBackgroundVisibility
+    ) {
         
         self.tapped = tapped
         self.image = image ?? Image(systemName: Self.arrowLeftSystemImageName)
         self.color = color
+        self.sharedBackgroundVisibility = sharedBackgroundVisibility
     }
     
     public var body: some ToolbarContent {
@@ -31,7 +38,8 @@ public struct BackToolbarItem: ToolbarContent {
             viewType: .image(value: image),
             color: color,
             accessibilityId: nil,
-            tapped: tapped
+            tapped: tapped,
+            sharedBackgroundVisibility: sharedBackgroundVisibility
         )
     }
 }

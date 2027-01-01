@@ -14,12 +14,14 @@ extension View {
     public func navBar<Content: ToolbarContent>(
         color: Color,
         title: String?,
+        titleDisplayMode: NavigationBarItem.TitleDisplayMode = .inline,
         backItem: BackToolbarItem? = nil,
         @ToolbarContentBuilder toolbarContent: () -> Content = { AppToolbarItem?.none }
     ) -> some View {
         
         navigationTitle(title ?? "")
-            .navigationBarBackButtonHidden(true)
+            .navigationBarTitleDisplayMode(titleDisplayMode)
+            .navigationBarBackButtonHidden(backItem != nil)
             .toolbarBackground(color, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {

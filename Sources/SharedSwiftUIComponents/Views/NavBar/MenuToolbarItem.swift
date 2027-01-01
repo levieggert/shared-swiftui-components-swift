@@ -11,15 +11,24 @@ import SwiftUI
 @available(iOS 16.0, *)
 public struct MenuToolbarItem: ToolbarContent {
     
-    private let image: Image
-    private let tapped: (() -> Void)
-    private let color: Color
+    private static let menuSystemImageName: String = "line.3.horizontal"
     
-    public init(image: Image, tapped: @escaping () -> Void, color: Color = Color.black) {
+    private let tapped: (() -> Void)
+    private let image: Image
+    private let color: Color
+    private let sharedBackgroundVisibility: Visibility
+    
+    public init(
+        tapped: @escaping () -> Void,
+        image: Image? = nil,
+        color: Color = Color.black,
+        sharedBackgroundVisibility: Visibility = AppToolbarItem.defaultBackgroundVisibility
+    ) {
         
-        self.image = image
         self.tapped = tapped
+        self.image = image ?? Image(systemName: Self.menuSystemImageName)
         self.color = color
+        self.sharedBackgroundVisibility = sharedBackgroundVisibility
     }
     
     public var body: some ToolbarContent {
@@ -29,7 +38,8 @@ public struct MenuToolbarItem: ToolbarContent {
             viewType: .image(value: image),
             color: color,
             accessibilityId: nil,
-            tapped: tapped
+            tapped: tapped,
+            sharedBackgroundVisibility: sharedBackgroundVisibility
         )
     }
 }

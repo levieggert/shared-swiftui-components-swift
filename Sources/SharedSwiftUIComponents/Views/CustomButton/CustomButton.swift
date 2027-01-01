@@ -48,8 +48,8 @@ public struct CustomButton<HighlightContent: View, NonHighlightContent: View>: V
                 }
             }
             .accessibilityIdentifier(accessibilityId ?? "")
-            .optionalHorizontalPoadding(attributes.backgroundHorizontalPadding)
-            .optionalVerticalPoadding(attributes.backgroundVerticalPadding)
+            .optionalHorizontalPadding(attributes.backgroundHorizontalPadding)
+            .optionalVerticalPadding(attributes.backgroundVerticalPadding)
             .background(attributes.color)
             .cornerRadius(attributes.cornerRadius)
             .overlay(

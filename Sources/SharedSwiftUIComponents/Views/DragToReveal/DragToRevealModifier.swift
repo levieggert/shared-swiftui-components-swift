@@ -20,6 +20,8 @@ public struct DragToRevealModifier: ViewModifier {
     private let controller: DragToRevealController
     private let flickVelocityX: CGFloat
     private let dragEndAnimation: Animation
+    private let isEnabled: Bool
+    private let overlayColor: Color?
     private let minimumDragDistance: CGFloat = 10
     
     @State private var dragOffset: CGSize = .zero
@@ -28,12 +30,16 @@ public struct DragToRevealModifier: ViewModifier {
     public init(
         controller: DragToRevealController,
         flickVelocityX: CGFloat,
-        dragEndAnimation: Animation
+        dragEndAnimation: Animation,
+        isEnabled: Bool = true,
+        overlayColor: Color? = nil
     ) {
         
         self.controller = controller
         self.flickVelocityX = flickVelocityX
         self.dragEndAnimation = dragEndAnimation
+        self.isEnabled = isEnabled
+        self.overlayColor = overlayColor
     }
     
     private var minimumOffsetX: CGFloat {
@@ -52,6 +58,22 @@ public struct DragToRevealModifier: ViewModifier {
         clampOffsetX(offsetX: restingOffsetX + dragOffset.width)
     }
     
+    /// 0 when hidden, 1 when fully revealed.
+    private var revealProgress: CGFloat {
+        
+        let distance: CGFloat = maximumOffsetX - minimumOffsetX
+        
+        guard distance > 0 else {
+            return 0
+        }
+        
+        return (offsetX - minimumOffsetX) / distance
+    }
+    
+    private var isDragEnabled: Bool {
+        isEnabled || controller.isRevealed
+    }
+    
     private var isDraggingHorizontally: Bool {
         dragAxis == .horizontal
     }
@@ -60,6 +82,17 @@ public struct DragToRevealModifier: ViewModifier {
         
         content
             .scrollDisabled(isDraggingHorizontally)
+            .overlay {
+                if let overlayColor {
+                    overlayColor
+                        .opacity(revealProgress)
+                        .ignoresSafeArea()
+                        .allowsHitTesting(controller.isRevealed)
+                        .onTapGesture {
+                            controller.hide()
+                        }
+                }
+            }
             .offset(
                 x: offsetX,
                 y: 0
@@ -91,8 +124,18 @@ public struct DragToRevealModifier: ViewModifier {
                             translationWidth: value.translation.width,
                             velocityX: value.velocity.width
                         )
-                    }
+                    },
+                including: isDragEnabled ? .all : .subviews
             )
+            .onChange(of: isDragEnabled) { _, isDragEnabled in
+                
+                guard !isDragEnabled else {
+                    return
+                }
+                
+                dragAxis = nil
+                dragOffset = .zero
+            }
     }
     
     private func lockDragAxisIfNeeded(translation: CGSize) {
