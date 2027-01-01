@@ -19,7 +19,7 @@ In Xcode, choose **File > Add Package Dependencies** and enter the repository UR
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/levieggert/shared-swiftui-components-swift.git", from: "0.0.3")
+    .package(url: "https://github.com/levieggert/shared-swiftui-components-swift.git", from: "0.1.0")
 ]
 ```
 

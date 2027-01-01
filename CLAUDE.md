@@ -54,4 +54,6 @@ The Example app references the package locally, so package changes show up in it
 
 ## Branches and releases
 
-Work happens on `develop`, and PRs target `main`, where CI runs the tests. Versions are created with the manually triggered "Create Version" GitHub workflow, which uses the `VERSION` file and matching git tags.
+Work happens on `develop`, and PRs target `main`, where CI runs the tests.
+
+`VERSION` is the source of truth for releases. Every push to `main` runs "Build Library", which tags the commit with the version in that file and fails if the tag already exists. The manually triggered "Create Version" workflow only opens a PR that bumps `VERSION`; editing the file by hand is equivalent, so don't do both. Both workflows are defined in `levieggert/shared-workflows`. The install snippet in `README.md` also contains the version.
